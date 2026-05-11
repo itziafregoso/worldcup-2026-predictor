@@ -1,0 +1,64 @@
+# ==========================================
+# Archivos generados automaticamente
+# NO subir — se regeneran solos al ejecutar
+# ==========================================
+
+# Modelos entrenados (se regeneran con python app.py)
+model/best_model.pkl
+model/scaler.pkl
+model/accuracy_report.pkl
+
+# Dataset generado (se regenera automaticamente)
+dataset/matches_dataset.csv
+
+# Base de datos local (historial y favoritos del usuario)
+database/worldcup.db
+
+# ==========================================
+# Dependencias
+# ==========================================
+
+# Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+.Python
+backend/__pycache__/
+
+# Entornos virtuales Python
+venv/
+env/
+ENV/
+.venv/
+
+# ==========================================
+# Archivos de entorno (nunca subir secretos)
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ==========================================
+# Herramientas de desarrollo
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code (configuracion local)
+.claude.json
+
+# ==========================================
+# Sistema operativo
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini

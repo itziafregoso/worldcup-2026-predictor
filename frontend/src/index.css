@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-pitch-900 text-slate-100 font-sans antialiased;
+    background: linear-gradient(135deg, #080d1a 0%, #0f1729 50%, #080d1a 100%);
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-pitch-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    @apply rounded-2xl shadow-glass;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 215, 0, 0.25);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(255,215,0,0.08);
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold py-3 px-6 rounded-xl
+           transition-all duration-200 hover:from-amber-400 hover:to-orange-400 hover:shadow-gold
+           active:scale-95 cursor-pointer;
+  }
+  .btn-secondary {
+    @apply bg-white/10 text-white font-semibold py-3 px-6 rounded-xl border border-white/20
+           transition-all duration-200 hover:bg-white/20 hover:border-white/30 active:scale-95 cursor-pointer;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-white mb-1;
+  }
+  .section-subtitle {
+    @apply text-slate-400 text-sm mb-6;
+  }
+  .stat-number {
+    @apply text-3xl font-black text-white;
+  }
+  .stat-label {
+    @apply text-xs text-slate-400 uppercase tracking-wider mt-1;
+  }
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white
+           placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:bg-white/10
+           transition-all duration-200;
+  }
+  .input-field option {
+    background-color: #1e293b;
+    color: white;
+  }
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden bg-white/10;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animaciones personalizadas */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.08) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); }
+}
+.glow-gold { animation: glow-pulse 2s ease-in-out infinite; }
